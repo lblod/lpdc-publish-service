@@ -1,6 +1,6 @@
 {
   "name": "lpdc-publish-service",
-  "version": "0.22.1",
+  "version": "0.23.0",
   "description": "",
   "main": "app.js",
   "scripts": {
