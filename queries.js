@@ -176,6 +176,7 @@ export async function getPublicServiceDetails(publishedInstanceSnaphotId) {
   ${prefixes}
   CONSTRUCT {
         ?s a cpsv:Rule;
+          lpdcExt:isDigitallyRequestable ?isDigitallyRequestable;
           lpdcExt:hasWebsite ?hasWebsite;
           dct:description ?description;
           dct:title ?name;
@@ -189,6 +190,7 @@ export async function getPublicServiceDetails(publishedInstanceSnaphotId) {
           dct:title ?name;
           sh:order ?order.
         OPTIONAL { ?s lpdcExt:hasWebsite ?hasWebsite. }
+        OPTIONAL { ?s lpdcExt:isDigitallyRequestable ?isDigitallyRequestable. }
       }`;
 
   const procedureData = await query(procedureQuery);
@@ -237,6 +239,7 @@ export async function getPublicServiceDetails(publishedInstanceSnaphotId) {
   ${prefixes}
        CONSTRUCT {
          ?s a schema:ContactPoint;
+          schema:name ?name;
           lpdcExt:address ?address;
           schema:email ?hasEmail;
           schema:telephone ?hasTelephone;
@@ -274,6 +277,7 @@ export async function getPublicServiceDetails(publishedInstanceSnaphotId) {
         OPTIONAL { ?s schema:telephone ?hasTelephone. }
         OPTIONAL { ?s schema:url ?website. }
         OPTIONAL { ?s schema:openingHours ?openingHours. }
+        OPTIONAL { ?s schema:name ?name. }
       }`;
   const contactPointData = await query(contactPointQuery);
   resultBindings.push(contactPointData.results.bindings);
